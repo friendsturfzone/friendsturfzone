@@ -222,9 +222,9 @@ export default function ArenasAccount() {
     }
   };
 
-  const skyTurfIncomes = incomes.filter(inc => inc.arena === "Friends Turf Zone");
-  const skyTurfExpenses = expenses.filter(exp => exp.arena === "Friends Turf Zone");
-  const skyTurfSummary = summary?.summary?.find(s => s.arena === "Friends Turf Zone") || { income: 0, expense: 0, balance: 0 };
+  const skyTurfIncomes = incomes.filter(inc => inc.arena === "Friends Turf Zone" || inc.arena === "Friends Turf Zone");
+  const skyTurfExpenses = expenses.filter(exp => exp.arena === "Friends Turf Zone" || exp.arena === "Friends Turf Zone");
+  const skyTurfSummary = summary?.summary?.find(s => s.arena === "Friends Turf Zone") || summary?.summary?.find(s => s.arena === "Friends Turf Zone") || { income: 0, expense: 0, balance: 0 };
 
   if (loading && !summary) return <Loading />;
 
@@ -238,15 +238,12 @@ export default function ArenasAccount() {
           <label>Filter by month:</label>
           <input
             type="month"
+            placeholder="Select Month"
             value={selectedMonth}
+            onClick={(e) => e.target.showPicker?.()}
             onChange={(e) => {
               setSelectedMonth(e.target.value);
               setSelectedDate("");
-            }}
-            onClick={(e) => {
-              try {
-                e.target.showPicker();
-              } catch (err) {}
             }}
           />
         </div>
@@ -258,11 +255,6 @@ export default function ArenasAccount() {
             onChange={(e) => {
               setSelectedDate(e.target.value);
               setSelectedMonth("");
-            }}
-            onClick={(e) => {
-              try {
-                e.target.showPicker();
-              } catch (err) {}
             }}
           />
         </div>
@@ -298,23 +290,27 @@ export default function ArenasAccount() {
       </div>
 
       <div className="arena-details-grid" id="arenas-summary-section">
-        {summary?.summary.filter(s => s.arena === "Friends Turf Zone").map((s) => (
-          <div key={s.arena} className="arena-summary-card">
-            <h4>{s.arena}</h4>
-            <div className="summary-row">
-              <span>Monthly Income:</span>
-              <span className="text-income">৳{s.income}</span>
+        {(() => {
+          const s = summary?.summary?.find(s => s.arena === "Friends Turf Zone");
+          if (!s) return null;
+          return (
+            <div className="arena-summary-card">
+              <h4>{s.arena}</h4>
+              <div className="summary-row">
+                <span>Monthly Income:</span>
+                <span className="text-income">৳{s.income}</span>
+              </div>
+              <div className="summary-row">
+                <span>Monthly Expense:</span>
+                <span className="text-expense">৳{s.expense}</span>
+              </div>
+              <div className="summary-row border-top">
+                <span>Balance:</span>
+                <span className="text-balance font-bold">৳{s.balance}</span>
+              </div>
             </div>
-            <div className="summary-row">
-              <span>Monthly Expense:</span>
-              <span className="text-expense">৳{s.expense}</span>
-            </div>
-            <div className="summary-row border-top">
-              <span>Balance:</span>
-              <span className="text-balance font-bold">৳{s.balance}</span>
-            </div>
-          </div>
-        ))}
+          );
+        })()}
       </div>
 
       <div className="account-sections grid-2 mt-4">
@@ -408,8 +404,8 @@ export default function ArenasAccount() {
 
           <div className="table-container mt-4">
             {/* Friends Turf Zone Incomes */}
-            <div className="table-responsive">
-              <h3 className="section-subtitle">Friends Turf Zone Incomes</h3>
+            <div className="arena-data-section">
+              <h4 className="arena-data-title">Income History</h4>
               <table className="transactions-table">
                 <thead>
                   <tr>
@@ -417,7 +413,7 @@ export default function ArenasAccount() {
                     <th>Type</th>
                     <th>Amount</th>
                     <th>Note</th>
-                    <th>Actions</th>
+                    {isSuperAdmin && <th>Action</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -591,22 +587,21 @@ export default function ArenasAccount() {
 
           <div className="table-container mt-4">
             {/* Friends Turf Zone Expenses */}
-            <div className="table-responsive">
-              <h3 className="section-subtitle">Friends Turf Zone Expenses</h3>
+            <div className="arena-data-section">
+              <h4 className="arena-data-title">Expense History</h4>
               <table className="transactions-table">
                 <thead>
                   <tr>
                     <th>Date</th>
                     <th>Type</th>
-                    <th>Details</th>
                     <th>Amount</th>
-                    <th>Description</th>
-                    <th>Actions</th>
+                    <th>Note</th>
+                    {isSuperAdmin && <th>Action</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {skyTurfExpenses.length === 0 ? (
-                    <tr><td colSpan="6" className="text-center">No Friends Turf Zone records</td></tr>
+                    <tr><td colSpan="5" className="text-center">No Friends Turf Zone records</td></tr>
                   ) : (
                     skyTurfExpenses.map((exp) => (
                       <tr key={exp._id}>

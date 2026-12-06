@@ -10,9 +10,9 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 
 import Image from 'next/image'
-import SlideOne from '@/public/images/slideone.webp'
-import HeroSlideTwo from '@/public/images/slidetwo.webp'
-import HeroSlideOne from '@/public/images/slidethree.webp'
+import HeroSlideOne from '@/public/images/heroskyturf.webp'
+import HeroSlideTwo from '@/public/images/herotimeupturf.webp'
+import SlideOne from '@/public/images/slideone.jpg'
 
 const Hero = () => {
   return (

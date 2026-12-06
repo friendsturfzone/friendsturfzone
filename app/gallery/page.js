@@ -6,9 +6,9 @@ import galleryTwo from '@/public/images/2.jpg'
 import galleryThree from '@/public/images/3.jpg'
 import galleryFour from '@/public/images/4.jpg'
 import galleryFive from '@/public/images/5.jpg'
-import gallerySix from '@/public/images/6.jpeg'
-// import gallerySeven from '@/public/images/7.JPG'
-// import galleryEight from '@/public/images/8.jpg'
+import gallerySix from '@/public/images/6.JPG'
+import gallerySeven from '@/public/images/7.JPG'
+import galleryEight from '@/public/images/8.jpg'
 
 const Gallery = () => {
   return (
@@ -66,7 +66,7 @@ const Gallery = () => {
                   width={500}
                 />
               </div>
-              {/* <div className='gallery-page__grid-item'>
+              <div className='gallery-page__grid-item'>
                 <Image
                   src={gallerySeven}
                   alt=''
@@ -81,7 +81,7 @@ const Gallery = () => {
                   className='gallery-page__image'
                   width={500}
                 />
-              </div> */}
+              </div>
             </div>
           </div>
         </div>

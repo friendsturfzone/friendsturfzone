@@ -9,7 +9,7 @@ import { Suspense } from 'react';
 
 export const metadata = {
   title: "Friends Turf Zone",
-  description: "The Home of Football in Muradnagar Cumilla",
+  description: "Premier Football Experience in Muradnagar!",
 };
 
 export default function RootLayout({ children }) {

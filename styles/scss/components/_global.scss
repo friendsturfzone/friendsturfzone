@@ -28,9 +28,9 @@
                     }
 
                     &.active {
-                        background: #002D20;
+                        background: #247009;
                         color: #ffffff;
-                        border-color: #002D20;
+                        border-color: #247009;
                         box-shadow: 0 4px 14px rgba(36, 112, 9, 0.35);
 
                         .pricing-day-badge {
@@ -79,12 +79,12 @@
                     padding: 16px 20px;
                     background: #f8fafc;
                     border-radius: 12px;
-                    border-left: 4px solid #002D20;
+                    border-left: 4px solid #247009;
                 }
                 .day-header-meta h4 {
                     font-size: 1.15rem;
                     font-weight: 700;
-                    color: #002D20;
+                    color: #1e293b;
                     margin: 0;
                 }
                 .day-header-meta p {
@@ -128,12 +128,14 @@
                     color: #777;
                     font-size: 0.9rem;
                 }
-                .slots-grid {
+                .pricing-slots-section {
                     margin-top: 30px;
                     padding-top: 20px;
                     border-top: 1px solid #eee;
+                    width: 100%;
+                    display: block;
                 }
-                .slots-grid h4 {
+                .pricing-slots-section h4 {
                     font-size: 1.2rem;
                     margin-bottom: 20px;
                     color: #444;
@@ -185,11 +187,16 @@
                     border: 1px solid #e9d5ff;
                 }
                 .slots-table-container {
+                    width: 100%;
                     max-height: 550px;
                     overflow-y: auto;
                     border: 1px solid #f0f0f0;
                     border-radius: 12px;
                     margin-bottom: 30px;
+                }
+                .transactions-table {
+                    width: 100%;
+                    border-collapse: collapse;
                 }
                 .transactions-table th {
                     background: #fbfbfb;
@@ -198,10 +205,12 @@
                     position: sticky;
                     top: 0;
                     z-index: 2;
+                    white-space: nowrap;
                 }
                 .transactions-table td {
                     padding: 15px;
                     vertical-align: middle;
+                    white-space: nowrap;
                 }
                 .actions {
                     display: flex;
@@ -263,7 +272,7 @@
           background: #f8f9fa;
           padding: 15px;
           border-radius: 10px;
-          border-left: 5px solid #3498db;
+          border-left: 5px solid #247009;
         }
         .arena-summary-card h4 {
           margin-bottom: 10px;

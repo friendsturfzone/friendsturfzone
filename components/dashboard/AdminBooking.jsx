@@ -8,13 +8,11 @@ export default function AdminBookings() {
   const [filteredBookings, setFilteredBookings] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [loading, setLoading] = useState(true);
-  const [selectedArena, setSelectedArena] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [phoneSearch, setPhoneSearch] = useState("");
 
   const clearFilters = () => {
     setSelectedDate("");
-    setSelectedArena("");
     setSelectedStatus("");
     setPhoneSearch("");
   };
@@ -76,13 +74,6 @@ export default function AdminBookings() {
       });
     }
 
-    // arena filter
-    if (selectedArena) {
-      filtered = filtered.filter(
-        (booking) => booking.arenaName === selectedArena
-      );
-    }
-
     // status filter
     if (selectedStatus) {
       filtered = filtered.filter(
@@ -91,7 +82,7 @@ export default function AdminBookings() {
     }
 
     setFilteredBookings(filtered);
-  }, [selectedDate, selectedArena, selectedStatus, phoneSearch, bookings]);
+  }, [selectedDate, selectedStatus, phoneSearch, bookings]);
 
   if (loading) return <Loading />;
 
@@ -130,7 +121,7 @@ export default function AdminBookings() {
           </select>
         </div>
 
-        {(selectedDate || selectedArena || selectedStatus || phoneSearch) && (
+        {(selectedDate || selectedStatus || phoneSearch) && (
           <div className="dashboard__filter">
             <button className="tertiary-button" onClick={clearFilters}>
               Clear All Filters

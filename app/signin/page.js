@@ -66,7 +66,7 @@ export default function SigninPage() {
               Welcome to Friends Turf Zone
             </h3>
             <p className="primary-text signin__text">
-              The Home of Football in Muradnagar Cumilla
+              Friends Turf Zone - Premier Football Experience
             </p>
 
             <form className="signin__form" onSubmit={handleLogin}>

@@ -1,26 +1,12 @@
-import React from 'react'
-// import Image from 'next/image'
-// import DarkLogo from '@/public/images/darklogo.png'
-import Link from 'next/link'
-import Hero from '@/components/Hero'
-import Turfs from '@/components/Turfs'
-import Map from '@/components/Map'
-import Gallery from '@/components/Gallery'
-import Facilites from '@/components/Facilites'
+import React from 'react';
+import SlotBookingView from '@/components/SlotBookingView';
 
 const home = () => {
   return (
-    <>
-      <Hero />
-      <Turfs />
-      <Facilites />
-      <Map />
-      <Gallery />
-      <Link href='/booking'>
-        <span className='tertiary-button sticky-button'>Book Now</span>
-      </Link>
-    </>
-  )
-}
+    <main style={{ minHeight: '80vh', backgroundColor: '#051810' }}>
+      <SlotBookingView />
+    </main>
+  );
+};
 
-export default home
+export default home;

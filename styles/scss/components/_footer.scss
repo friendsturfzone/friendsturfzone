@@ -1,5 +1,5 @@
 .footer {
-    background: $bgc-primary--dark;
+    background: $bgc-footer;
     padding: rem(30px) 0 rem(50px);
     @include mq(large) {
         padding: rem(70px) 0 rem(30px);
@@ -22,16 +22,18 @@
     }
 
     &__logo-wrap {
-        max-width: rem(100px);
+        max-width: rem(90px);
         width: 100%;
         @include mq(large) {
-            max-width: rem(80px);
+            max-width: rem(100px);
         }
     }
 
     &__logo {
         width: 100%;
-        height: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
     }
 
     &__description-wrap {
@@ -40,13 +42,13 @@
     
     &__description-text {
         font-size: rem($fs-secondary-text--large);
-        color: $fc-primary--dark;
+        color: #051810;
         line-height: 1.3;
     }
 
     &__column-heading {
         font-size: rem($fs-secondary-text--small);
-        color: $fc-primary--dark;
+        color: #051810;
         margin-bottom: rem(30px);
     }
 
@@ -61,18 +63,19 @@
     }
 
     &__column-nav-item {
-        color: $fc-primary--dark;
+        color: #051810;
         font-size: rem($fs-secondary-text--large);
         margin-bottom: rem(20px);
         display: table;
 
         &:hover {
+            color: #012D20;
             text-decoration: underline;
         }
     }
 
     &__address-text {
-        color: $fc-primary--dark;
+        color: #051810;
         font-size: rem($fs-secondary-text--large);
         margin-bottom: rem(20px);
         display: block;
@@ -87,7 +90,7 @@
     }
 
     &__content-text {
-        color: $fc-primary--dark;
+        color: #051810;
         font-size: rem($fs-secondary-text--small);
         display: inline-block;
         margin-bottom: rem(2px);
@@ -105,7 +108,7 @@
 
     &__copyright {
         margin-top: rem(30px);
-        border-top: 1px solid #002D20;
+        border-top: 1px solid #051810;
         @include mq(large) {
             margin-top: rem(70px);
         }
@@ -113,7 +116,7 @@
 
     &__copyright-text {
         text-align: center;
-        color: $fc-primary--dark;
+        color: #051810;
         margin-top: rem(30px);
         font-size: rem($fs-secondary-text--large);
 

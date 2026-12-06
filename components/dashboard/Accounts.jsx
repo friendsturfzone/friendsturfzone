@@ -203,7 +203,7 @@ const Accounts = () => {
                     icon: "success",
                     title: "Transfer Successful",
                     text: data.message,
-                    timer: 2200,
+                    timer: 2000,
                     showConfirmButton: false
                 });
                 setShowBkashTransferModal(false);

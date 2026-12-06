@@ -133,7 +133,6 @@ export async function PUT(request) {
         if (updates.maxUses !== undefined) coupon.maxUses = updates.maxUses;
         if (updates.validFrom !== undefined) coupon.validFrom = updates.validFrom;
         if (updates.validUntil !== undefined) coupon.validUntil = updates.validUntil;
-        if (updates.isSpecialCustomer !== undefined) coupon.isSpecialCustomer = updates.isSpecialCustomer;
 
         await coupon.save();
 

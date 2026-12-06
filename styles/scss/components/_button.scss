@@ -2,17 +2,17 @@
     display: table;
     padding: rem(10px) rem(40px);
     background: transparent;
-    color: #002D20;
+    color: #051810;
     border-radius: rem(5px);
     text-transform: uppercase;
     font-size: rem(14px);
-    border: 1px solid #002D20;
+    border: 1px solid #051810;
     transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     white-space: nowrap;
 
     &:hover {
-        border: 1px solid transparent;
-        background: #002D20;
+        border: 1px solid #051810;
+        background: #051810;
         color: #ffffff;
         cursor: pointer;
     }
@@ -22,17 +22,17 @@
     display: table;
     padding: rem(10px) rem(40px);
     background: transparent;
-    color: $fc-primary--dark;
+    color: $color-primary-light;
     border-radius: rem(5px);
     text-transform: uppercase;
     font-size: rem(14px);
-    border: 1px solid $fc-primary--dark;
+    border: 1px solid $color-primary-light;
     transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     white-space: nowrap;
 
     &:hover {
         border: 1px solid transparent;
-        background: $fc-primary--dark;
+        background: $color-primary-light;
         color: #ffffff;
         cursor: pointer;
     }
@@ -45,19 +45,19 @@
 .tertiary-button {
     display: table;
     padding: rem(10px) rem(40px);
-    background: $fc-primary--dark;
+    background: $color-primary;
     color: #ffffff;
     border-radius: rem(5px);
     text-transform: uppercase;
     font-size: rem(14px);
-    border: 1px solid $fc-primary--dark;
+    border: 1px solid $color-primary;
     transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     white-space: nowrap;
 
     &:hover {
-        border: 1px solid $fc-primary--dark;
+        border: 1px solid $color-primary-light;
         background: transparent;
-        color: $fc-primary--dark;
+        color: $color-primary-light;
         cursor: pointer;
     }
 }
@@ -78,8 +78,8 @@
     right: 0;
     left: 0;
     z-index: 999999999;
-    background: #002D20;
-    border: 1px solid #002D20;
+    background: #EE1B24;
+    border: 1px solid #EE1B24;
     white-space: nowrap;
     text-align: center;
     border-radius: 0;
@@ -100,8 +100,8 @@
     }
 
     &:hover {
-        border: 1px solid #002D20;
-        background: #002D20;
+        border: 1px solid #be000a;
+        background: #be000a;
         color: #ffffff;
         cursor: pointer;
     }

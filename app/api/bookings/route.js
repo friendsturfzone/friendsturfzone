@@ -10,10 +10,16 @@ import User from "@/models/User";
 import Transaction from "@/models/Transaction";
 import mongoose from "mongoose";
 import { sendBookingSms } from "@/lib/sms";
-import { calculateSlotPrice } from "@/lib/pricing";
+import { calculateSlotPrice, isMaintenanceBlockedSlot } from "@/lib/pricing";
+
+
 export async function POST(request) {
   try {
     const session = await auth();
+
+    if (!session) {
+      return NextResponse.json({ error: "Please login first" }, { status: 401 });
+    }
 
     await connectDB();
 
@@ -25,7 +31,7 @@ export async function POST(request) {
       timeSlot,
       notes,
       paymentType,
-      paymentMethod = "COD",
+      paymentMethod,
       totalAmount,
       transactionId,
       bookingForName,
@@ -49,6 +55,13 @@ export async function POST(request) {
       );
     }
 
+    if (isMaintenanceBlockedSlot(bookingDate, timeSlot)) {
+      return NextResponse.json(
+        { error: "১ অক্টোবর রাত ১০:০০ টা পর্যন্ত স্লট বুকিং সাময়িকভাবে বন্ধ আছে।" },
+        { status: 400 }
+      );
+    }
+
     if (
       paymentMethod !== "COD" &&
       (!transactionId || transactionId.length !== 10)
@@ -61,26 +74,36 @@ export async function POST(request) {
 
     // Fetch pricing from database
     const Pricing = mongoose.models.Pricing || (await import("@/models/ArenaPricing")).default;
-    let arenaPricing = await Pricing.findOne({ arenaName });
-    if (!arenaPricing && arenaName) {
-      const cleanedName = arenaName.replace(/&/g, "").replace(/\s+/g, ".*");
-      arenaPricing = await Pricing.findOne({
-        arenaName: { $regex: new RegExp(cleanedName, "i") }
-      });
+    const arenaPricing = await Pricing.findOne({ arenaName });
+
+    const priceInfo = calculateSlotPrice(timeSlot, bookingDate, arenaPricing);
+    const actualBaseAmount = priceInfo.basePrice;
+    const slotDiscount = priceInfo.weekdayDiscountAmount;
+
+    // Calculate coupon discount properly to avoid double-counting slotDiscount
+    let userCouponDiscount = 0;
+    if (body.couponDiscount !== undefined && body.couponDiscount !== null) {
+      userCouponDiscount = Math.max(0, Number(body.couponDiscount) || 0);
+    } else if (couponCode && discountAmount !== undefined && discountAmount !== null) {
+      // If discountAmount passed was the combined total discount, extract coupon discount
+      if (Number(discountAmount) > slotDiscount) {
+        userCouponDiscount = Number(discountAmount) - slotDiscount;
+      } else if (Number(discountAmount) > 0 && slotDiscount === 0) {
+        userCouponDiscount = Number(discountAmount);
+      }
     }
-    
-    const actualTotalAmount = calculateSlotPrice(arenaPricing, bookingDate, timeSlot);
 
-    const discount = discountAmount || 0;
-    const finalAmount = Math.max(0, actualTotalAmount - discount);
+    const totalDiscount = slotDiscount + userCouponDiscount;
+    const finalAmount = Math.max(0, actualBaseAmount - totalDiscount);
 
-    console.log("Booking coupon data:", {
-      originalAmount: originalAmount || actualTotalAmount,
-      couponCode: couponCode || null,
-      discountAmount: discountAmount || 0,
-      actualTotalAmount,
+    console.log("Booking pricing calculation:", {
+      baseAmount: actualBaseAmount,
+      slotDiscount,
+      userCouponDiscount,
+      totalDiscount,
       finalAmount
     });
+
 
     const existingBooking = await Booking.findOne({
       arenaName,
@@ -103,32 +126,14 @@ export async function POST(request) {
       );
     }
 
+
     let paidAmount = 0;
     let remainingAmount = finalAmount;
     let paymentStatus = "unpaid";
 
-    const role = session?.user?.role || "GUEST";
-
-    const allowedCODRoles = [
-      "SUPER_ADMIN",
-      "GENERAL_ADMIN",
-      "MANAGER",
-      "VIEWER",
-    ];
-
-    if (
-      (paymentMethod === "COD" || paymentType === "cod") &&
-      (!session || !allowedCODRoles.includes(role))
-    ) {
-      return NextResponse.json(
-        { error: "Cash on Booking is not allowed for customers. Please pay advance with bKash." },
-        { status: 403 }
-      );
-    }
-
     if (paymentMethod === "COD") {
       paidAmount = Number(body.cashAmount || 0);
-      remainingAmount = Math.max(0, finalAmount - paidAmount);
+      remainingAmount = finalAmount - paidAmount;
       paymentStatus = paidAmount >= finalAmount ? "paid" : (paidAmount > 0 ? "partial" : "unpaid");
     }
 
@@ -138,8 +143,29 @@ export async function POST(request) {
       paymentStatus = "paid";
     }
 
-    const isCustomerRole = !session || ["REGULAR_CUSTOMER", "SPECIAL_CUSTOMER", "USER", "GUEST"].includes(role);
-    const MIN_ADVANCE = isCustomerRole ? 500 : 0;
+    const role = session.user.role;
+
+    const allowedCODRoles = [
+      "SUPER_ADMIN",
+      "GENERAL_ADMIN",
+      "MANAGER",
+      "SPECIAL_CUSTOMER",
+      "VIEWER",
+    ];
+
+    if (
+      paymentMethod === "COD" &&
+      !allowedCODRoles.includes(role)
+    ) {
+      return NextResponse.json(
+        {
+          error: "You are not allowed to use Cash on Booking",
+        },
+        { status: 403 }
+      );
+    }
+
+    const MIN_ADVANCE = role === "USER" ? 500 : 0;
 
     if (paymentType === "advance") {
       if (totalAmount < MIN_ADVANCE) {
@@ -156,23 +182,26 @@ export async function POST(request) {
         );
       }
 
+
       paidAmount = totalAmount;
       remainingAmount = finalAmount - totalAmount;
       paymentStatus = "partial";
     }
 
+
+
     let finalUserId = null;
     let finalName = "";
     let finalPhone = "";
 
-    const userPhone = session?.user?.phone || "";
-    const isBookingForSelf = session && (["REGULAR_CUSTOMER", "USER"].includes(session.user.role) || (
-      session.user.role === "SPECIAL_CUSTOMER" && 
-      bookingForPhone && 
-      userPhone && 
-      (bookingForPhone.replace(/[\s+-]/g, "").endsWith(userPhone.replace(/[\s+-]/g, "")) || 
-       userPhone.replace(/[\s+-]/g, "").endsWith(bookingForPhone.replace(/[\s+-]/g, "")))
-    ));
+    const userPhone = session.user.phone || "";
+    const isBookingForSelf = ["REGULAR_CUSTOMER", "USER"].includes(session.user.role) || (
+      session.user.role === "SPECIAL_CUSTOMER" &&
+      bookingForPhone &&
+      userPhone &&
+      (bookingForPhone.replace(/[\s+-]/g, "").endsWith(userPhone.replace(/[\s+-]/g, "")) ||
+        userPhone.replace(/[\s+-]/g, "").endsWith(bookingForPhone.replace(/[\s+-]/g, "")))
+    );
 
     if (isBookingForSelf) {
       const dbUser = await User.findOne({ email: session.user.email });
@@ -188,7 +217,7 @@ export async function POST(request) {
       finalName = dbUser.name || session.user.name;
       finalPhone = dbUser.phone || session.user.phone;
     } else {
-      // Admin booking for another user OR Guest user booking
+      // Admin booking for another user
       if (!bookingForName || !bookingForPhone) {
         return NextResponse.json(
           { error: "Customer name and phone are required" },
@@ -216,12 +245,15 @@ export async function POST(request) {
         _id: "6645db7d6927a63aab41c000",
         name: "Bkash System"
       };
-    } else if (session && ["SUPER_ADMIN", "GENERAL_ADMIN", "MANAGER", "SPECIAL_CUSTOMER"].includes(session.user.role)) {
+    } else if (["SUPER_ADMIN", "GENERAL_ADMIN", "MANAGER", "SPECIAL_CUSTOMER"].includes(session.user.role)) {
       receiverUser = await User.findOne({ email: session.user.email });
     } else {
       // For regular customers booking online, assign to the first SUPER_ADMIN found
       receiverUser = await User.findOne({ role: "SUPER_ADMIN" });
     }
+
+
+
 
     const booking = await Booking.create({
       user: finalUserId ? new mongoose.Types.ObjectId(finalUserId) : null,
@@ -231,26 +263,29 @@ export async function POST(request) {
       arenaName,
       bookingDate: new Date(bookingDate),
       timeSlot,
-      duration: 90,
+      duration: 60,
       notes: notes || "",
 
       paymentType,
       paidAmount,
       advanceAmount: paidAmount,
       cashAmount: paymentMethod === "COD" ? (body.cashAmount || 0) : 0,
-      paymentMethod: paymentMethod || "COD",
+      paymentMethod: paymentMethod || "BKASH",
       totalAmount: finalAmount, // Use discounted amount as totalAmount
+      paidAmount,
       remainingAmount,
       paymentStatus,
 
       transactionId: paymentMethod === "COD" ? null : transactionId,
       status: "confirmed", // Skip pending, direct to confirmed
-      bookingByRole: session?.user?.role || "GUEST",
+      bookingByRole: session.user.role,
       advanceReceiver: receiverUser?._id,
       advanceReceiverName: receiverUser?.name,
-      originalAmount: originalAmount || actualTotalAmount,
+
+      // Coupon & discount fields
+      originalAmount: originalAmount || actualBaseAmount,
       couponCode: couponCode || null,
-      discountAmount: discountAmount || 0,
+      discountAmount: totalDiscount,
     });
 
     // If there's an advance/payment, update receiver balance and create transaction
@@ -275,10 +310,10 @@ export async function POST(request) {
         customerName: finalName,
         customerPhone: finalPhone,
         notes: `Automatic confirmation for ${paymentMethod} booking`,
-        // Include coupon information
+        // Include coupon & discount information
         couponCode: couponCode || null,
-        discountAmount: discountAmount || 0,
-        originalAmount: originalAmount || actualTotalAmount,
+        discountAmount: discountAmount !== undefined && discountAmount !== null ? discountAmount : totalDiscount,
+        originalAmount: originalAmount || actualBaseAmount,
       });
     }
 

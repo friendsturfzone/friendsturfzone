@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import mainLogo from "@/public/images/main-logo.png";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSession } from "next-auth/react";
@@ -59,9 +58,11 @@ const Header = () => {
           <div className="header__logo-wrap">
             <Link href="/">
               <Image
-                src={mainLogo}
-                alt="Friends Turf Zone Logo"
-                width={1000}
+                src="/images/main-logo.png"
+                alt="Companiganj Turf Zone Logo"
+                width={200}
+                height={60}
+                unoptimized
                 className="header__logo"
               />
             </Link>
@@ -102,9 +103,11 @@ const Header = () => {
                 <div className="header__logo-wrap">
                   <Link href="/" onClick={toggleMenu}>
                     <Image
-                      src={mainLogo}
-                      alt="Friends Turf Zone Logo"
-                      width={2000}
+                      src="/images/main-logo.png"
+                      alt="Companiganj Turf Zone Logo"
+                      width={200}
+                      height={60}
+                      unoptimized
                       className="header__logo"
                     />
                   </Link>

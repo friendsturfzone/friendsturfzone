@@ -12,43 +12,23 @@ export async function POST(request) {
         }
 
         const body = await request.json();
-        let {
+        const {
             code,
             discount,
-            type = "fixed",
+            type,
             description,
             active = true,
             minAmount = 0,
             maxUses = null,
             validFrom,
-            validUntil,
-            isSpecialCustomer = false
+            validUntil
         } = body;
 
-        if (discount === undefined || discount === null || Number(discount) <= 0) {
+        if (!code || !discount || !description) {
             return NextResponse.json(
-                { message: "Valid discount value is required" },
+                { message: "Code, discount, and description are required" },
                 { status: 400 }
             );
-        }
-
-        // Auto-generate code and description for Special Customer Discount if not provided
-        if (isSpecialCustomer) {
-            if (!description) {
-                description = `Special Customer Discount (${type === "percentage" ? discount + "%" : "৳" + discount})`;
-            }
-            if (!code) {
-                const prefix = `SPECIAL-${type === "percentage" ? discount + "PCT" : discount + "TK"}`;
-                const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-                code = `${prefix}-${randomSuffix}`;
-            }
-        } else {
-            if (!code || !description) {
-                return NextResponse.json(
-                    { message: "Code, discount, and description are required" },
-                    { status: 400 }
-                );
-            }
         }
 
         await connectDB();
@@ -73,8 +53,7 @@ export async function POST(request) {
             maxUses: maxUses ? Number(maxUses) : null,
             usedCount: 0,
             validFrom: validFrom || null,
-            validUntil: validUntil || null,
-            isSpecialCustomer: !!isSpecialCustomer
+            validUntil: validUntil || null
         });
         return NextResponse.json(
             { message: "Coupon created successfully", coupon: newCoupon },

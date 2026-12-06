@@ -61,6 +61,5 @@ const couponSchema = new mongoose.Schema(
 
 // Index for fast lookups
 couponSchema.index({ active: 1 });
-couponSchema.index({ isSpecialCustomer: 1 });
 
 export default mongoose.models.Coupon || mongoose.model("Coupon", couponSchema);

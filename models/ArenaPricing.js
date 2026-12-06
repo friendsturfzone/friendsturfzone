@@ -10,11 +10,11 @@ const pricingSchema = new mongoose.Schema(
     defaultPrice: {
       type: Number,
       required: true,
-      default: 2200,
+      default: 3000,
     },
     timeSlots: [
       {
-        slot: { type: String, required: true }, // e.g. "06:00am to 07:30am"
+        slot: { type: String, required: true }, // e.g. "05:00am to 06:00am"
         price: { type: Number, required: true },
       },
     ],

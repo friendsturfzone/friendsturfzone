@@ -62,22 +62,22 @@ export async function GET(request) {
                 }
                 
                 if (advanceTx) {
-                    bookingObj.advanceAmount = Math.min(advanceTx.amount, 500);
+                    bookingObj.advanceAmount = Math.min(advanceTx.amount, 300);
                 } else if (bookingObj.status !== "completed") {
                     // Fallback for non-completed bookings
-                    bookingObj.advanceAmount = Math.min(bookingObj.paidAmount || 0, 500);
+                    bookingObj.advanceAmount = Math.min(bookingObj.paidAmount || 0, 300);
                 } else {
                     // 3. Last resort: calculation from totalAmount - totalDue
                     const txs = await Transaction.find({ booking: booking._id });
                     const dueTxs = txs.filter(t => t.transactionType === "due");
                     const totalDue = dueTxs.reduce((sum, t) => sum + t.amount, 0);
                     if (totalDue > 0) {
-                        bookingObj.advanceAmount = Math.min(bookingObj.totalAmount - totalDue, 500);
+                        bookingObj.advanceAmount = Math.min(bookingObj.totalAmount - totalDue, 300);
                     }
                 }
             } else {
-                // Even if advanceAmount exists, cap it at 500 for this specific view
-                bookingObj.advanceAmount = Math.min(bookingObj.advanceAmount, 500);
+                // Even if advanceAmount exists, cap it at 300 for this specific view
+                bookingObj.advanceAmount = Math.min(bookingObj.advanceAmount, 300);
             }
             return bookingObj;
         }));

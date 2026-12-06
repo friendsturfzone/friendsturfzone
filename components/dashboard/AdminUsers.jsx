@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import Loading from "../shared/Loading";
 import EmptyState from "../shared/Empty";
 
@@ -22,7 +22,6 @@ export default function AdminUsers() {
 
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [phoneSearch, setPhoneSearch] = useState("");
 
   const fetchUsers = async () => {
     try {
@@ -45,21 +44,6 @@ export default function AdminUsers() {
   useEffect(() => {
     fetchUsers();
   }, []);
-
-  const filteredUsers = useMemo(() => {
-    if (!phoneSearch.trim()) return users;
-    const searchRaw = phoneSearch.trim().toLowerCase();
-    const searchDigits = searchRaw.replace(/\D/g, "");
-
-    return users.filter((user) => {
-      const phone = (user.phone || "").toString().toLowerCase();
-      const phoneDigits = phone.replace(/\D/g, "");
-      return (
-        phone.includes(searchRaw) ||
-        (searchDigits && phoneDigits.includes(searchDigits))
-      );
-    });
-  }, [users, phoneSearch]);
 
   // const updateRole = async (id, role) => {
   //   await fetch(`/api/all-users/${id}`, {
@@ -119,51 +103,22 @@ export default function AdminUsers() {
     <div className="dashboard__booking">
       <p className="dashboard__booking-title">Users</p>
 
-      <div className="dashboard__filter-wrap">
-        <div className="dashboard__filter">
-          <label>Filter by phone:</label>
-          <input
-            type="text"
-            placeholder="Search phone number..."
-            value={phoneSearch}
-            onChange={(e) => setPhoneSearch(e.target.value)}
-          />
-        </div>
-
-        {phoneSearch && (
-          <div className="dashboard__filter">
-            <button
-              className="tertiary-button"
-              onClick={() => setPhoneSearch("")}
-            >
-              Clear Filter
-            </button>
-          </div>
-        )}
-      </div>
-
       <div className="dashboard__booking-scroll">
-        <table className="transactions-table dashboard__booking-list">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Current Role</th>
-              <th>Update Role</th>
-              <th>Delete Users</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {filteredUsers.length === 0 ? (
+        <table className="transactions-table">
+          <div className="dashboard__booking-list">          
+            <thead>
               <tr>
-                <td colSpan="6" style={{ textAlign: "center", padding: "20px" }}>
-                  No users found matching &quot;{phoneSearch}&quot;
-                </td>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Current Role</th>
+                <th>Update Role</th>
+                <th>Delete Users</th>
               </tr>
-            ) : (
-              filteredUsers.map((user) => (
+            </thead>
+
+            <tbody>
+              {users.map(user => (
                 <tr key={user._id}>
                   <td>{user.name}</td>
                   <td>{user.email}</td>
@@ -178,7 +133,7 @@ export default function AdminUsers() {
                         setConfirmOpen(true);
                       }}
                     >
-                      {ALLOWED_ROLES.map((role) => (
+                      {ALLOWED_ROLES.map(role => (
                         <option key={role} value={role}>
                           {role}
                         </option>
@@ -197,9 +152,9 @@ export default function AdminUsers() {
                     </button>
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
+              ))}
+            </tbody>
+          </div>
         </table>
       </div>
 

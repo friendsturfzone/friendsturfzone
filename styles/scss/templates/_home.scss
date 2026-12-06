@@ -24,7 +24,6 @@
 .swiper-button-next {
   width: rem(25px) !important;
   height: rem(25px) !important;
-  color: $fc-primary--dark !important;
   @include mq(large) {
     width: rem(30px) !important;
     height: rem(30px) !important;
@@ -143,7 +142,7 @@
   &__turf-text {
     margin-top: rem(5px);
     font-size: rem(16px);
-    color: $fc-primary--dark;
+    color: $color-primary-light;
   }
 }
 
@@ -205,7 +204,7 @@
       width: rem(15px);
       height: rem(15px);
       border-radius: 50%;
-      background: #000000;
+      background: $color-primary-light;
       position: absolute;
       top: rem(2px);
       left: rem(-30px);
@@ -218,7 +217,7 @@
         width: rem(15px);
         height: rem(15px);
         border-radius: 50%;
-        background: $fc-primary--dark;
+        background: green;
       }
     }
 

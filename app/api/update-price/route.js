@@ -33,7 +33,7 @@ export async function POST(req) {
 
     const updateFields = {
       arenaName,
-      defaultPrice: Number(defaultPrice) || 2200,
+      defaultPrice: Number(defaultPrice) || 3000,
       timeSlots: Array.isArray(timeSlots) ? timeSlots : [],
       fridayDefaultPrice: fridayDefaultPrice !== null && fridayDefaultPrice !== undefined && fridayDefaultPrice !== ""
         ? Number(fridayDefaultPrice)

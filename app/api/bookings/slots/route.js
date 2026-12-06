@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
-import { TIME_SLOTS } from "@/lib/pricing";
+import { getActiveHolds } from "@/lib/holdStore";
+import { TIME_SLOTS, isMaintenanceBlockedSlot } from "@/lib/pricing";
 
 function parseTimeSlot(timeStr) {
   const match = timeStr.match(/(\d+):(\d+)(am|pm)/i);
@@ -40,9 +41,11 @@ export async function GET(request) {
     });
 
     
-    const [year, month, day] = dateParam.split("-").map(Number);
-    const selectedDate = new Date(Date.UTC(year, month - 1, day, 0, 0, 0));
-    const nextDay = new Date(Date.UTC(year, month - 1, day + 1, 0, 0, 0));
+    const selectedDate = new Date(dateParam);
+    selectedDate.setHours(0, 0, 0, 0);
+    
+    const nextDay = new Date(selectedDate);
+    nextDay.setDate(nextDay.getDate() + 1);
 
     console.log("Fetching bookings for:", {
       arenaName,
@@ -58,51 +61,64 @@ export async function GET(request) {
         $lt: nextDay
       },
       status: { $in: ["pending", "confirmed"] },
-    }).select("timeSlot status bookingDate");
+    })
+      .populate("user", "name")
+      .select("timeSlot status bookingDate bookingForName userName user");
+
+    const bookedMap = new Map();
+    bookings.forEach(b => {
+      const name = b.bookingForName || b.userName || b.user?.name || "";
+      bookedMap.set(b.timeSlot, {
+        status: b.status,
+        bookedForName: name
+      });
+    });
 
     console.log("Found bookings:", bookings.length, bookings.map(b => ({
       slot: b.timeSlot,
       status: b.status,
-      date: b.bookingDate
+      date: b.bookingDate,
+      name: b.bookingForName || b.userName || b.user?.name
     })));
 
-    const bookedSlots = new Set(bookings.map(b => b.timeSlot));
+    // Convert current time to Bangladesh timezone (Asia/Dhaka)
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    const isToday = selectedDate.toDateString() === now.toDateString();
 
-    console.log("Booked slots set:", Array.from(bookedSlots));
-
-    // Get current date string in Bangladesh timezone (Asia/Dhaka) as YYYY-MM-DD
-    const dhakaTodayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
-    const isToday = (dateParam === dhakaTodayStr);
-    const isPastDate = (dateParam < dhakaTodayStr);
-
-    const dhakaNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-    const dhakaHour = dhakaNow.getHours();
-    const dhakaMinute = dhakaNow.getMinutes();
-    const currentMins = dhakaHour * 60 + dhakaMinute;
+    const activeHolds = getActiveHolds();
 
     const slots = TIME_SLOTS.map(slot => {
       let status = "available";
+      let bookedForName = null;
 
-      // Check if slot is already booked
-      if (bookedSlots.has(slot)) {
+      const holdKey = `${arenaName}_${dateParam}_${slot}`;
+      const isBlocked = isMaintenanceBlockedSlot(dateParam, slot);
+
+      if (isBlocked) {
+        status = "blocked";
+      } else if (bookedMap.has(slot)) {
+        const info = bookedMap.get(slot);
         status = "booked";
-        console.log(`Slot ${slot} marked as BOOKED`);
-      } else if (isPastDate) {
-        status = "past";
-      } else if (isToday) {
+        bookedForName = info.bookedForName;
+      } else if (activeHolds.has(holdKey)) {
+        status = "holding";
+      }
+
+      if (!isBlocked && isToday && status !== "booked" && status !== "holding") {
         const [startTime] = slot.split(" to ");
         const parsed = parseTimeSlot(startTime);
 
         if (parsed) {
-          const slotMins = parsed.hour * 60 + parsed.minutes;
+          const slotStart = new Date(now);
+          slotStart.setHours(parsed.hour, parsed.minutes, 0, 0);
 
-          if (slotMins <= currentMins) {
+          if (slotStart <= now) {
             status = "past";
           }
         }
       }
 
-      return { slot, status };
+      return { slot, status, bookedForName };
     });
 
     console.log("Final slots response:", {

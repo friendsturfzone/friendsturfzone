@@ -741,7 +741,7 @@
                 }
 
                 @media (max-width: 768px) {
-                    .coupon-header, .special-discount-header {
+                    .coupon-header {
                         flex-direction: column;
                         align-items: flex-start;
                         gap: 15px;
@@ -774,6 +774,7 @@
                     display: flex;
                     align-items: center;
                     gap: 12px;
+                    flex-wrap: wrap;
                 }
 
                 .special-discount-title {
@@ -818,6 +819,12 @@
                     box-shadow: 0 4px 16px rgba(36, 112, 9, 0.08);
                 }
 
+                .special-coupons-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                    gap: 20px;
+                }
+
                 .special-card {
                     border: 1px solid #c8e6c9;
                     background: linear-gradient(to bottom right, #ffffff, #f4fbf4);
@@ -858,11 +865,14 @@
                     display: block;
                 }
 
-                .code-highlight {
-                    background: #e8f5e9;
-                    padding: 2px 8px;
-                    border-radius: 4px;
-                    font-family: monospace;
-                    font-weight: 700;
-                    color: #1b5e20;
-                }
+                @media (max-width: 768px) {
+                    .special-discount-header {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 15px;
+                    }
+
+                    .special-coupons-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }

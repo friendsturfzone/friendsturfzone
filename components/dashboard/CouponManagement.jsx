@@ -614,7 +614,7 @@ const CouponManagement = () => {
 
                 <div className="special-coupons-grid">
                     {!specialDiscount ? (
-                        <p className="no-data">No Special Customer Discount set. Click "+ Set Special Discount" to create one!</p>
+                        <p className="no-data">No Special Customer Discount set. Click &quot;+ Set Special Discount&quot; to create one!</p>
                     ) : (
                         <div className={`coupon-card special-card ${!specialDiscount.active ? 'inactive' : ''}`}>
                             <div className="coupon-header-row">

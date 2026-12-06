@@ -178,12 +178,12 @@
         .active {
             display: table;
             padding: rem(10px) rem(16px);
-            background: $fc-primary--dark;
+            background: $color-primary-light;
             color: #ffffff;
             border-radius: rem(5px);
             text-transform: uppercase;
             font-size: rem(14px);
-            border: 1px solid $fc-primary--dark;
+            border: 1px solid $color-primary-light;
             transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             white-space: nowrap;
         }
@@ -262,7 +262,7 @@
 
         button {
             padding: rem(2px) rem(20px);
-            background: #214420;
+            background: #007200;
             border: none;
             border-radius: rem(2px);
 
@@ -336,7 +336,7 @@
 }
 
 .transfer-request-header {
-    background: linear-gradient(135deg,#667eea,#764ba2);
+    background: linear-gradient(135deg, $color-primary-dark, $color-primary-light);
     margin-top: rem(20px);
     border-radius: rem(10px);
     color: #ffffff;

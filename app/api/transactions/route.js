@@ -102,8 +102,8 @@ export async function GET(request) {
                 }
             }
 
-            // Determine synthesized amount (default to booking's paid amount or 500)
-            const amount = booking.advanceAmount || (booking.status === "completed" ? 500 : (booking.paidAmount || 500));
+            // Determine synthesized amount (default to booking's paid amount or 300)
+            const amount = booking.advanceAmount || (booking.status === "completed" ? 300 : (booking.paidAmount || 300));
 
             // Synthesize the transaction
             synthesizedTransactions.push({

@@ -26,7 +26,7 @@ const bookingSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    
+
     bookingDate: {
       type: Date,
       required: true,
@@ -40,7 +40,7 @@ const bookingSchema = new mongoose.Schema(
 
     duration: {
       type: Number,
-      default: 90,
+      default: 60,
     },
 
     status: {

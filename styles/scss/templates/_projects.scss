@@ -69,7 +69,7 @@
     &__turf-tag {
         font-size: rem(16px);
         margin-bottom: rem(10px);
-        color: #0059A9;
+        color: $color-primary-light;
         @include mq(large) {
             font-size: rem(18px);
         }
@@ -137,6 +137,6 @@
     &__card-location {
         font-size: rem(14px);
         margin-top: auto;
-        color: #0059A9;
+        color: $color-primary-light;
     }
 }

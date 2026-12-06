@@ -44,7 +44,7 @@ export async function GET(request) {
         const totalPendingReceived = pendingReceived.reduce((sum, t) => sum + t.amount, 0);
         const totalPendingSent = pendingSent.reduce((sum, t) => sum + t.amount, 0);
 
-        // 1. Calculate total Bkash advances (capped at 500 per booking)
+        // 1. Calculate total Bkash advances (capped at 300 per booking)
         const bkashAdvanceBookings = await Booking.find({ 
             paymentMethod: "BKASH", 
             paymentType: "advance",
@@ -83,7 +83,7 @@ export async function GET(request) {
                     }
                 }
             }
-            totalBkashAdvancePool += Math.min(bookingAdvance, 500);
+            totalBkashAdvancePool += Math.min(bookingAdvance, 300);
         }
 
         // 2. Calculate how much has already been transferred FROM the Bkash system
@@ -185,7 +185,7 @@ export async function POST(request) {
                         }
                     }
                 }
-                totalBkashAdvancePool += Math.min(bookingAdvance, 500);
+                totalBkashAdvancePool += Math.min(bookingAdvance, 300);
             }
 
             const bkashTransfers = await Transfer.find({ from: BKASH_SYSTEM_ID, status: "approved" });

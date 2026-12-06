@@ -12,25 +12,13 @@ export async function GET(request) {
     const arenaName = searchParams.get("arena");
 
     if (arenaName) {
-      let pricing = await Pricing.findOne({ arenaName });
-      if (!pricing) {
-        // Fallback for & vs treat variations
-        const cleanedName = arenaName.replace(/&/g, "").replace(/\s+/g, ".*");
-        pricing = await Pricing.findOne({
-          arenaName: { $regex: new RegExp(cleanedName, "i") }
-        });
-      }
-
+      const pricing = await Pricing.findOne({ arenaName });
       if (!pricing) {
         // Return default if not found
         return NextResponse.json({
           arenaName,
-          defaultPrice: 2200,
-          timeSlots: [],
-          fridayDefaultPrice: null,
-          fridayTimeSlots: [],
-          saturdayDefaultPrice: null,
-          saturdayTimeSlots: [],
+          defaultPrice: 3000,
+          timeSlots: []
         });
       }
       return NextResponse.json(pricing);

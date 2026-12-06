@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import Loading from "../shared/Loading";
-import { TIME_SLOTS } from "@/lib/pricing";
+import { TIME_SLOTS, SLOT_BASE_PRICES } from "@/lib/pricing";
 
 const ManageSlotPrice = () => {
     const [pricingData, setPricingData] = useState([]);
@@ -13,7 +13,7 @@ const ManageSlotPrice = () => {
 
     const [arenaPricing, setArenaPricing] = useState({
         arenaName: "Friends Turf Zone",
-        defaultPrice: 2200,
+        defaultPrice: 3000,
         timeSlots: [],
         fridayDefaultPrice: null,
         fridayTimeSlots: [],
@@ -35,7 +35,7 @@ const ManageSlotPrice = () => {
                 if (current) {
                     setArenaPricing({
                         arenaName: current.arenaName || selectedArena,
-                        defaultPrice: current.defaultPrice || 2200,
+                        defaultPrice: current.defaultPrice || 3000,
                         timeSlots: current.timeSlots || [],
                         fridayDefaultPrice: current.fridayDefaultPrice ?? null,
                         fridayTimeSlots: current.fridayTimeSlots || [],
@@ -45,7 +45,7 @@ const ManageSlotPrice = () => {
                 } else {
                     setArenaPricing({
                         arenaName: selectedArena,
-                        defaultPrice: 2200,
+                        defaultPrice: 3000,
                         timeSlots: [],
                         fridayDefaultPrice: null,
                         fridayTimeSlots: [],
@@ -75,15 +75,13 @@ const ManageSlotPrice = () => {
             } else if (activeDayTab === "saturday") {
                 return { ...prev, saturdayDefaultPrice: numVal };
             } else {
-                return { ...prev, defaultPrice: Number(val) || 2200 };
+                return { ...prev, defaultPrice: Number(val) || 3000 };
             }
         });
     };
 
     // Handle Slot Price Change for the active tab
     const handleSlotPriceChange = (slot, price) => {
-        const numPrice = price === "" ? "" : Number(price);
-
         setArenaPricing(prev => {
             let key = "timeSlots";
             if (activeDayTab === "friday") key = "fridayTimeSlots";
@@ -162,7 +160,7 @@ const ManageSlotPrice = () => {
 
             const payload = {
                 arenaName: selectedArena,
-                defaultPrice: Number(arenaPricing.defaultPrice) || 2200,
+                defaultPrice: Number(arenaPricing.defaultPrice) || 3000,
                 timeSlots: cleanedTimeSlots,
                 fridayDefaultPrice: arenaPricing.fridayDefaultPrice ? Number(arenaPricing.fridayDefaultPrice) : null,
                 fridayTimeSlots: cleanedFridaySlots,
@@ -200,19 +198,19 @@ const ManageSlotPrice = () => {
 
     if (activeDayTab === "regular") {
         currentDefaultValue = arenaPricing.defaultPrice ?? "";
-        currentDefaultPlaceholder = 2200;
+        currentDefaultPlaceholder = 3000;
         currentSlots = arenaPricing.timeSlots || [];
-        currentEffectiveDefault = arenaPricing.defaultPrice || 2200;
+        currentEffectiveDefault = arenaPricing.defaultPrice || 3000;
     } else if (activeDayTab === "friday") {
         currentDefaultValue = arenaPricing.fridayDefaultPrice ?? "";
         currentDefaultPlaceholder = `Same as Regular (৳${arenaPricing.defaultPrice})`;
         currentSlots = arenaPricing.fridayTimeSlots || [];
-        currentEffectiveDefault = arenaPricing.fridayDefaultPrice || arenaPricing.defaultPrice || 2200;
+        currentEffectiveDefault = arenaPricing.fridayDefaultPrice || arenaPricing.defaultPrice || 3000;
     } else if (activeDayTab === "saturday") {
         currentDefaultValue = arenaPricing.saturdayDefaultPrice ?? "";
         currentDefaultPlaceholder = `Same as Regular (৳${arenaPricing.defaultPrice})`;
         currentSlots = arenaPricing.saturdayTimeSlots || [];
-        currentEffectiveDefault = arenaPricing.saturdayDefaultPrice || arenaPricing.defaultPrice || 2200;
+        currentEffectiveDefault = arenaPricing.saturdayDefaultPrice || arenaPricing.defaultPrice || 3000;
     }
 
     return (
@@ -310,7 +308,7 @@ const ManageSlotPrice = () => {
                         </small>
                     </div>
 
-                    <div className="slots-grid">
+                    <div className="pricing-slots-section">
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "15px" }}>
                             <h4 style={{ margin: 0 }}>
                                 {activeDayTab === "regular" && "Weekday Time Slot Overrides"}
@@ -326,27 +324,28 @@ const ManageSlotPrice = () => {
                             <table className="transactions-table">
                                 <thead>
                                     <tr>
-                                        <th>Time Slot</th>
-                                        <th>Price (৳)</th>
-                                        <th>Effective Price</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
+                                        <th style={{ whiteSpace: "nowrap" }}>Time Slot</th>
+                                        <th style={{ whiteSpace: "nowrap" }}>Price (৳)</th>
+                                        <th style={{ whiteSpace: "nowrap" }}>Effective Price</th>
+                                        <th style={{ whiteSpace: "nowrap" }}>Status</th>
+                                        <th style={{ whiteSpace: "nowrap" }}>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {TIME_SLOTS.map(slot => {
                                         const override = currentSlots.find(s => s.slot === slot);
                                         const hasCustomPrice = override && override.price !== "" && override.price !== null && override.price !== undefined;
-                                        const isOverride = hasCustomPrice && override.price !== currentEffectiveDefault;
-                                        const effectivePrice = hasCustomPrice ? override.price : currentEffectiveDefault;
+                                        const slotDefault = SLOT_BASE_PRICES[slot] || currentEffectiveDefault;
+                                        const isOverride = hasCustomPrice && override.price !== slotDefault;
+                                        const effectivePrice = hasCustomPrice ? override.price : slotDefault;
 
                                         return (
                                             <tr key={slot}>
-                                                <td style={{ fontWeight: 500 }}>{slot}</td>
+                                                <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}>{slot}</td>
                                                 <td>
                                                     <input
                                                         type="number"
-                                                        placeholder={String(currentEffectiveDefault)}
+                                                        placeholder={String(slotDefault)}
                                                         value={hasCustomPrice ? override.price : ""}
                                                         onChange={(e) => handleSlotPriceChange(slot, e.target.value)}
                                                         className="slot-price-input"

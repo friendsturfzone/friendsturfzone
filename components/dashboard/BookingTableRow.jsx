@@ -126,34 +126,7 @@ export default function BookingTableRow({ booking, role, refetch }) {
           </select>
         </td>
       )}
-      <td>
-        <span
-          style={{
-            padding: "4px 8px",
-            borderRadius: "4px",
-            fontSize: "12px",
-            fontWeight: "bold",
-            textTransform: "capitalize",
-            display: "inline-block",
-            backgroundColor:
-              booking.status === "confirmed"
-                ? "#ffc107"
-                : booking.status === "completed"
-                ? "#28a745"
-                : booking.status === "cancelled"
-                ? "#dc3545"
-                : "#e2e3e5",
-            color:
-              booking.status === "confirmed"
-                ? "#000"
-                : booking.status === "completed" || booking.status === "cancelled"
-                ? "#fff"
-                : "#000",
-          }}
-        >
-          {booking.status}
-        </span>
-      </td>
+      <td>{booking.status}</td>
       {!isCustomer && (
         <td>
           <BookingActions booking={booking} role={role} refetch={refetch} />

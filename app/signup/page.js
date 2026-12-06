@@ -90,7 +90,7 @@ export default function SignupPage() {
               Create your account
             </h3>
             <p className="primary-text signup__text">
-              The Home of Football in Mymensingh
+              Friends Turf Zone - Premier Football Experience
             </p>
 
             <form className="signup__form" onSubmit={handleSubmit}>
@@ -185,7 +185,5 @@ export default function SignupPage() {
         </div>
       </div>
     </section>
-    
   );
 }
-

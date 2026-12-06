@@ -4,7 +4,8 @@ import { useState } from 'react';
 const ArenaPriceUpdate = () => {
 
     const [formData, setFormData] = useState({
-        "Friends Turf Zone": 2200,
+        "Friends Turf Zone": 2500,
+        "Time Up": 2000,
     });
 
     const [showConfirm, setShowConfirm] = useState(false);
@@ -35,7 +36,12 @@ const ArenaPriceUpdate = () => {
                     }
                 />
 
-
+                <input
+                    value={formData["Time Up"]}
+                    onChange={(e) =>
+                        setFormData({ ...formData, "Time Up": Number(e.target.value) })
+                    }
+                />
 
                 <button onClick={handleSaveClick}>
                     Update Price

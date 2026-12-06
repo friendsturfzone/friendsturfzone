@@ -53,14 +53,14 @@
     &__heading {
         font-size: rem(25px);
         font-style: italic;
-        color: #000000;
+        color: $fc-primary--dark;
         font-weight: $fw-extra-bold;
         margin-bottom: rem(10px);
     }
 
     &__text {
         font-size: rem($fs-secondary-text--large);
-        color: $fc-primary--dark;
+        color: $color-primary-light;
         margin-bottom: rem(10px);
     }
 
@@ -87,7 +87,7 @@
     }
 
     &__forgot-pass-text {
-        color: $fc-primary--dark;
+        color: $color-primary-light;
         display: table;
         margin-left: auto;
         margin-top: rem(5px);
@@ -104,7 +104,7 @@
     }
 
     &__link-text {
-        color: $fc-primary--dark;
+        color: $color-primary-light;
     }
 
     &__form-input-pass-wrap {
@@ -125,4 +125,3 @@
         }
     }
 }
-

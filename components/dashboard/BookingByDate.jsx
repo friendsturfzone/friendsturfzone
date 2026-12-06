@@ -17,9 +17,9 @@ export default function BookingByDate() {
 
   // System's actual time slots from ManageSlotPrice.jsx
   const daySlots = [
-    "05:00am to 06:00am",
     "06:00am to 07:00am",
     "07:00am to 08:00am",
+    "08:00am to 09:00am",
     "09:00am to 10:00am",
     "10:00am to 11:00am",
     "11:00am to 12:00pm",
@@ -27,10 +27,10 @@ export default function BookingByDate() {
     "01:00pm to 02:00pm",
     "02:00pm to 03:00pm",
     "03:00pm to 04:00pm",
-    "04:00pm to 05:00pm"
+    "04:00pm to 05:00pm",
+    "05:00pm to 06:00pm"
   ];
   const nightSlots = [
-    "05:00pm to 06:00pm",
     "06:00pm to 07:00pm",
     "07:00pm to 08:00pm",
     "08:00pm to 09:00pm",
@@ -41,7 +41,8 @@ export default function BookingByDate() {
     "01:00am to 02:00am",
     "02:00am to 03:00am",
     "03:00am to 04:00am",
-    "04:00am to 05:00am"
+    "04:00am to 05:00am",
+    "06:00am to 06:00am"
   ];
 
   const matchesArena = (arena1, arena2) => {
@@ -365,7 +366,7 @@ export default function BookingByDate() {
           border: 2px solid #333;
         }
         .excel-header {
-          background-color: #002D20;
+          background-color: #062a19;
           padding: 12px;
           text-align: center;
           border-bottom: 2px solid #333;
@@ -461,10 +462,10 @@ export default function BookingByDate() {
         .summary-title {
           font-size: 20px;
           font-weight: bold;
-          color: #002D20;
+          color: #062a19;
           margin-bottom: 15px;
           text-transform: uppercase;
-          border-left: 5px solid #002D20;
+          border-left: 5px solid #062a19;
           padding-left: 10px;
         }
         .summary-table th {

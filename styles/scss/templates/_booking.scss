@@ -49,13 +49,6 @@
         }
     }
 
-    &__form-notice-text {
-        color: red;
-        font-size: rem(14px);
-        line-height: rem(20px);
-        margin-bottom: rem(10px);
-    }
-
     &__form {
         margin-top: rem(20px);
     }
@@ -114,9 +107,6 @@
 
     &__payment-option-wrap {
         margin-top: rem(20px);
-        display: flex;
-        flex-direction: column;
-        gap: rem(10px);
     }
 
     &__payment-option {
@@ -266,7 +256,7 @@
     }
 
     &__summary-phone {
-        color: $fc-primary--dark;
+        color: $color-primary-light;
         
         &:hover {
             text-decoration: underline;
@@ -274,7 +264,7 @@
     }
 
     &__summary-email {
-        color: $fc-primary--dark;
+        color: $color-primary-light;
         
         &:hover {
             text-decoration: underline;

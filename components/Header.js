@@ -7,8 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSession } from "next-auth/react";
 
-import MobileMenuBarIcon from "@/public/images/menu-bar-mobile.png";
-import MobileMenuBarCross from "@/public/images/close-menu.png";
+import MobileMenuBarIcon from "@/public/images/menu-bar-mobile-black.png";
+import MobileMenuBarCross from "@/public/images/close-menu-black.png";
 
 import Menu from "./api/menuApi";
 import HeaderNav from "./HeaderNav";

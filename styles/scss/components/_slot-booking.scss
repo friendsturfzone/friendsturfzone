@@ -5,6 +5,15 @@
   padding: 30px 20px 80px 20px;
   color: #ffffff;
   font-family: inherit;
+
+  &--secondary {
+    margin: 0;
+    padding: 20px;
+
+    @include mq(large) {
+      padding: 30px 50px;
+    }
+  }
 }
 
 .slot-booking-header {
@@ -22,7 +31,7 @@
 }
 
 .slot-booking-subtitle {
-  color: #9ab4a5;
+  color: #ffffff;
   font-size: 1rem;
   margin-bottom: 30px;
 }
@@ -40,10 +49,10 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #092015;
+  background: #f5f5f5;
   padding: 10px 14px;
   border-radius: 16px;
-  border: 1px solid #1c4d33;
+  border: 1px solid #03045e;
 }
 
 .date-tab-btn {
@@ -55,7 +64,7 @@
   border-radius: 12px;
   background: transparent;
   border: 1px solid transparent;
-  color: #a4c2b2;
+  color: #070D1E;
   cursor: pointer;
   transition: all 0.25s ease;
 
@@ -71,18 +80,18 @@
 
   &:hover {
     background: rgba(16, 185, 129, 0.1);
-    color: #10b981;
+    color: #000000;
   }
 
   &.active {
-    background: #10b981;
-    color: #061a11;
+    background: #070D1E;
+    color: #ffffff;
     font-weight: 700;
     box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
 
     .tab-day-name,
     .tab-date-num {
-      color: #061a11;
+      color: #ffffff;
     }
   }
 }
@@ -91,14 +100,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #0d2b1d;
-  border: 1px solid #1e5237;
+  background: #070D1E;
+  border: 1px solid #070D1E;
   padding: 8px 14px;
   border-radius: 12px;
-  color: #a4c2b2;
+  color: #ffffff;
 
   .calendar-icon {
-    color: #10b981;
+    color: #ffffff;
   }
 
   .custom-date-input {
@@ -113,6 +122,10 @@
     &::-webkit-calendar-picker-indicator {
       filter: invert(1);
       cursor: pointer;
+    }
+
+    &::marker {
+      color: red;
     }
   }
 }
@@ -163,12 +176,16 @@
   @media (min-width: 992px) {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  @media (min-width: 1145px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* Slot Card Styling */
 .slot-card {
-  background: #092015;
-  border: 1px solid #1c4d33;
+  background: #031536;
+  border: 1px solid #031536;
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -179,7 +196,7 @@
   overflow: hidden;
 
   &.available {
-    border-color: #1a5739;
+    border-color: #031536;
 
     &:hover {
       transform: translateY(-4px);
@@ -357,12 +374,13 @@
   cursor: pointer;
 
   &.btn-book {
-    background: #10b981;
+    background: #ffffff;
     color: #04140d;
 
     &:hover {
-      background: #34d399;
+      background: #070D1E;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      color: #ffffff;
     }
   }
 
@@ -407,8 +425,8 @@
 }
 
 .modal-content-card {
-  background: #071e13;
-  border: 1px solid #1c4b33;
+  background: #070D1E;
+  border: 1px solid #070D1E;
   width: 100%;
   max-width: 460px;
   border-radius: 24px;
@@ -426,7 +444,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #1c4b33;
+    background: #070D1E;
     border-radius: 3px;
   }
 }
@@ -525,8 +543,8 @@
 .modal-input-wrapper {
   display: flex;
   align-items: center;
-  background: #0a2618;
-  border: 1px solid #1e4d34;
+  background: #070D1E;
+  border: 1px solid #1d2b53;
   border-radius: 12px;
   padding: 0 14px;
   transition: border-color 0.2s ease;
@@ -590,8 +608,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #0a2618;
-  border: 1px solid #1e4d34;
+  background: #070D1E;
+  border: 1px solid #1d2b53;
   padding: 12px 14px;
   border-radius: 12px;
   cursor: pointer;
@@ -752,4 +770,214 @@
   color: #8daea0;
   margin-top: 10px;
   margin-bottom: 0;
+}
+
+.map-slotview {
+  margin-top: rem(50px);
+
+  h2 {
+    color: #ffffff;
+  }
+}
+
+
+
+
+
+.s-hero {
+  // min-height: min(, 840px);
+  margin-top: calc(var(--nav-h) * -1);
+  isolation: isolate;
+  align-items: center;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+
+  @include mq(large) {
+    padding: rem(50px) 0;
+  }
+
+  &-scene {
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &-bg-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    img.s-hero-bg-img {
+      object-fit: cover;
+      object-position: center right;
+      width: 100%;
+      height: 100%;
+      filter: saturate(1.15) brightness(0.95);
+    }
+  }
+
+  &-copy {
+    padding-block: calc(var(--nav-h) + 64px) 80px;
+    position: relative;
+    z-index: 2;
+
+    > * {
+      max-width: 38rem;
+    }
+  }
+}
+
+.s-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(90deg, #070d1e 0%, rgba(7, 13, 30, 0.94) 28%, rgba(7, 13, 30, 0.6) 55%, rgba(7, 13, 30, 0.2) 78%, transparent 100%),
+    linear-gradient(0deg, #070d1e 0%, rgba(7, 13, 30, 0.8) 12%, transparent 35%),
+    linear-gradient(180deg, rgba(7, 13, 30, 0.85) 0%, transparent 22%);
+}
+
+.s-eyebrow {
+  color: var(--accent);
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  padding-bottom: 10px;
+}
+
+.s-hero-h {
+  letter-spacing: -0.01em;
+  margin: 0;
+  font-size: 65px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+
+  span {
+    display: block;
+    &.accent {
+      color: var(--accent);
+    }
+  }
+}
+
+.s-hero-sub {
+  color: rgba(240, 246, 252, 0.85);
+  max-width: 34em;
+  margin: 0;
+  font-size: max(16px, min(1.3vw, 18px));
+  line-height: 1.6;
+  padding-top: 0px;
+}
+
+.s-hero-ctas {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  :root,
+body,
+.site {
+    --nav-h: 64px;
+  }
+
+  .s-hero {
+    min-height: auto;
+    margin-top: 0;
+    display: block;
+
+    &-scene {
+      z-index: 0;
+      position: absolute;
+      inset: 0;
+    }
+
+    &-bg-wrap {
+      img.s-hero-bg-img {
+        object-position: center 30%;
+      }
+    }
+
+    &-copy {
+      z-index: 2;
+      padding-top: 22px;
+      padding-bottom: 24px;
+    }
+  }
+
+  .s-eyebrow {
+    font-size: 13px;
+    gap: 6px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .s-hero-h {
+    margin: 8px 0 10px;
+    font-size: 28px;
+    line-height: 1.22;
+  }
+
+  .s-hero-sub {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .s-hero-ctas {
+    margin-top: 18px;
+    gap: 10px;
+
+    .s-btn {
+      min-height: 42px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+  }
+
+  .s-scrim {
+    background: 
+      linear-gradient(180deg, rgba(7, 13, 30, 0.45) 0%, rgba(7, 13, 30, 0.88) 55%, #070d1e 100%),
+      linear-gradient(90deg, rgba(7, 13, 30, 0.85) 0%, rgba(7, 13, 30, 0.5) 100%);
+  }
+
+  .s-book {
+    padding-top: 24px;
+    padding-bottom: 44px;
+  }
+
+  .s-dates-bar {
+    margin: 16px 0 14px;
+  }
+
+  .s-prices {
+    padding-top: 40px;
+    padding-bottom: 40px;
+
+    &-header {
+      margin-bottom: 26px;
+    }
+  }
+
+  .s-amen {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .s-visit {
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
 }

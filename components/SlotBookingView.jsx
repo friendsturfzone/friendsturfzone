@@ -148,10 +148,10 @@ export default function SlotBookingView() {
 
   // Open modal when slot "বুক করুন" is clicked
   const handleOpenBookingModal = async (slotItem) => {
-    if (slotItem.status !== "available" || isMaintenanceBlockedSlot(selectedDate, slotItem.slot)) {
-      toast.error("১ অক্টোবর রাত ১০:০০ টা পর্যন্ত স্লট বুকিং সাময়িকভাবে বন্ধ আছে।");
-      return;
-    }
+    // if (slotItem.status !== "available" || isMaintenanceBlockedSlot(selectedDate, slotItem.slot)) {
+    //   toast.error("১ অক্টোবর রাত ১০:০০ টা পর্যন্ত স্লট বুকিং সাময়িকভাবে বন্ধ আছে।");
+    //   return;
+    // }
 
     try {
       const res = await fetch("/api/bookings/hold", {
